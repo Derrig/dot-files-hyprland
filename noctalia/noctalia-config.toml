@@ -1,10 +1,10 @@
 [bar.default]
 background_opacity = 0.0
 center = [ "active_window" ]
-end = [ "media", "cpu", "network", "bluetooth", "battery", "control-center", "session", "clock" ]
+end = [ "media", "cpu", "ram", "network", "bluetooth", "battery", "session", "clock" ]
 margin_ends = 0
 radius = 0
-start = [ "launcher", "workspaces" ]
+start = [ "workspaces" ]
 widget_spacing = 10
 
 [desktop_widgets]
@@ -19,7 +19,7 @@ widget_order = []
     [desktop_widgets.widget]
 
 [lockscreen_widgets]
-enabled = false
+enabled = true
 schema_version = 2
 widget_order = [ "lockscreen-login-box@WAYLAND-1", "lockscreen-login-box@eDP-1" ]
 
@@ -103,10 +103,14 @@ display = "text_only"
 format = "{:%l:%M %p}"
 
 [widget.cpu]
-glyph_position = "after"
+display = "text"
+glyph_position = "before"
 
 [widget.media]
-album_art_only = true
+album_art_only = false
 
 [widget.network]
 show_label = false
+
+[widget.workspaces]
+style = "minimal"
