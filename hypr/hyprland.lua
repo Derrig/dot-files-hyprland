@@ -87,9 +87,9 @@ hl.env("HYPRCURSOR_SIZE", "24")
 hl.config({
     general = {
         gaps_in  = 5,
-        gaps_out = { top = 5, right = 15, bottom = 15, left = 15 }, -- top,right,bottom,left (change top for top margin)
+        gaps_out = { top = 10, right = 15, bottom = 10, left = 15 }, -- top,right,bottom,left (change top for top margin)
 
-        border_size = 2,
+        border_size = 0,
 
         col = {
             active_border   = { colors = {"rgba(33ccffee)", "rgba(00ff99ee)"}, angle = 45 },
@@ -115,9 +115,9 @@ hl.config({
 
         shadow = {
             enabled      = true,
-            range        = 4,
+            range        = 6,
             render_power = 3,
-            color        = 0xee1a1a1a,
+            color        = 0x551a1a1a,
         },
 
         blur = {
@@ -183,7 +183,9 @@ hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 3,    bezier = "
 hl.config({
     dwindle = {
         preserve_split = true, -- You probably want this
-        default_split_ratio = 1.5,
+        default_split_ratio = 1.33,
+        split_bias = 2, -- opening window gets larger half (0=positional, 1=current, 2=opening)
+        force_split = 2, -- 0=follow mouse, 1=left/top, 2=right/bottom
     },
 })
 
@@ -321,3 +323,4 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
+

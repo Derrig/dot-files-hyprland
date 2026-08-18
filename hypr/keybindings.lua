@@ -10,6 +10,7 @@ local resizeUnit = 20
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
+hl.bind(mainMod .. " + SHIFT + Return", hl.dsp.exec_cmd(terminal .. " -e muse"))
 -- Kill the process owning the window with a SIGKILL
 hl.bind(mainMod .. " + SHIFT + C", hl.dsp.window.kill())
 -- Send a graceful request to close the window
@@ -125,3 +126,15 @@ hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = tr
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
+
+-- F9/F10/F11 media aliases (also with Fn not pressed your keys send XF86* 452-454)
+hl.bind("F9",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
+hl.bind("F10", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+hl.bind("F11", hl.dsp.exec_cmd("playerctl next"),       { locked = true })
+-- Your actual keys without Fn: wev shows 452=XF86NotificationCenter, 453=XF86PickupPhone, 454=XF86HangupPhone
+hl.bind("XF86NotificationCenter", hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
+hl.bind("XF86PickupPhone",        hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+hl.bind("XF86HangupPhone",        hl.dsp.exec_cmd("playerctl next"),       { locked = true })
+
+-- Lock: XF86Favorites (keycode 164) - user requested xf86resumefavorites
+hl.bind("XF86Favorites", hl.dsp.exec_cmd("noctalia msg session lock"), { locked = true })
