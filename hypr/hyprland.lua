@@ -76,7 +76,7 @@ hl.env("HYPRCURSOR_SIZE", "24")
 
 -- hl.permission("/usr/(bin|local/bin)/grim", "screencopy", "allow")
 -- hl.permission("/usr/(lib|libexec|lib64)/xdg-desktop-portal-hyprland", "screencopy", "allow")
--- hl.permission("/usr/(bin|local/bin)/hyprpm", "plugin", "allow")
+hl.permission("/usr/bin/hyprpm", "plugin", "allow")
 
 
 -----------------------
@@ -179,15 +179,8 @@ hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 3,    bezier = "
 --     rounding    = 0,
 -- })
 
--- See https://wiki.hypr.land/Configuring/Layouts/Dwindle-Layout/ for more
-hl.config({
-    dwindle = {
-        preserve_split = true, -- You probably want this
-        default_split_ratio = 1.33,
-        split_bias = 2, -- opening window gets larger half (0=positional, 1=current, 2=opening)
-        force_split = 2, -- 0=follow mouse, 1=left/top, 2=right/bottom
-    },
-})
+require("dwindle")
+-- require("hy3") -- disabled, back to dwindle
 
 -- See https://wiki.hypr.land/Configuring/Layouts/Master-Layout/ for more
 hl.config({
