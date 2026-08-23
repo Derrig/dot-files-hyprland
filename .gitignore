@@ -1,0 +1,11 @@
+# Allowlist - only track dotfiles we intend to publish
+# Ignore everything at top level by default
+/*
+!/.gitignore
+!/hypr/
+!/kitty/
+!/noctalia/
+
+# Inside allowed dirs, ignore backups / caches
+**/*.bak
+**/*~

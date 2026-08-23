@@ -247,17 +247,25 @@ hl.config({
     },
 })
 
+hl.config({
+    gestures = {
+        workspace_swipe_invert = false,
+    },
+})
+
 hl.gesture({
     fingers = 3,
     direction = "horizontal",
     action = "workspace"
 })
 
--- Example per-device config
+-- Per-device: TrackPoint - reduced sensitivity, accel still on (adaptive)
 -- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Devices/ for more
 hl.device({
-    name        = "epic-mouse-v1",
-    sensitivity = -0.5,
+    name          = "tpps/2-elan-trackpoint",
+    sensitivity   = 0.2,
+    accel_profile = "flat",
+    scroll_factor = 0.5,
 })
 
 
