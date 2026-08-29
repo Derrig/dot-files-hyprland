@@ -5,6 +5,7 @@
 !/hypr/
 !/kitty/
 !/noctalia/
+!/.inputrc
 
 # Inside allowed dirs, ignore backups / caches
 **/*.bak
